@@ -1,1 +1,169 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="1"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><title>1</title><style>body{margin:0;background:#000;color:white;font: bold 32px system-ui;min-height:100dvh;display:grid;place-items:center}main{width:min(80%,360px);display:grid;gap:24px}button{border:0;border-radius:20px;background:white;color:black;font:inherit;padding:30px;cursor:pointer}#msg{text-align:center;padding:20px}[hidden]{display:none!important}</style></head><body><main id="menu"><button id="a">A</button><button id="b">B</button></main><div id="msg" role="status" hidden></div><script>const menu=document.querySelector('#menu'),msg=document.querySelector('#msg');function show(t,ms){menu.hidden=true;msg.textContent=t;msg.hidden=false;setTimeout(()=>{msg.hidden=true;menu.hidden=false},ms)}document.querySelector('#a').onclick=()=>show('Du bist super!',5000);document.querySelector('#b').onclick=()=>show('Du bist dumm.',3000);if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script></body></html>
+
+
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="theme-color" content="#000000">
+
+<link rel="apple-touch-icon" href="icon-180.png">
+
+<link rel="manifest" href="manifest.json">
+
+<title>I Am Rich</title>
+
+<style>
+
+body {
+
+  margin: 0;
+
+  background: black;
+
+  color: white;
+
+  font: bold 32px system-ui;
+
+  min-height: 100dvh;
+
+  display: grid;
+
+  place-items: center;
+
+}
+
+main {
+
+  width: 80%;
+
+  max-width: 360px;
+
+  display: grid;
+
+  gap: 24px;
+
+}
+
+button {
+
+  border: 0;
+
+  border-radius: 20px;
+
+  background: white;
+
+  color: black;
+
+  font: inherit;
+
+  padding: 30px;
+
+}
+
+#diamond {
+
+  background: transparent;
+
+  padding: 0;
+
+  width: 85vw;
+
+  max-width: 420px;
+
+}
+
+#diamond img {
+
+  display: block;
+
+  width: 100%;
+
+}
+
+#msg {
+
+  text-align: center;
+
+}
+
+[hidden] {
+
+  display: none !important;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button id="diamond">
+
+  <img src="icon-512.png" alt="Diamant">
+
+</button>
+
+<main id="menu" hidden>
+
+  <button onclick="show('Du bist super!',5000)">A</button>
+
+  <button onclick="show('Du bist dumm!',3000)">B</button>
+
+</main>
+
+<div id="msg" hidden></div>
+
+<script>
+
+const diamond = document.getElementById('diamond');
+
+const menu = document.getElementById('menu');
+
+const msg = document.getElementById('msg');
+
+diamond.onclick = function() {
+
+  diamond.hidden = true;
+
+  menu.hidden = false;
+
+};
+
+function show(text, duration) {
+
+  menu.hidden = true;
+
+  msg.textContent = text;
+
+  msg.hidden = false;
+
+  setTimeout(function() {
+
+    msg.hidden = true;
+
+    diamond.hidden = false;
+
+  }, duration);
+
+}
+
+if ('serviceWorker' in navigator) {
+
+  navigator.serviceWorker.register('./sw.js');
+
+}
+
+</script>
+
+</body>
+
+</html>
